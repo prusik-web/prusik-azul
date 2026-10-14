@@ -1,0 +1,310 @@
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#f97316',
+                            darkOrange: '#ea580c',
+                            blue: '#1e1b4b',
+                            lightBlue: '#312e81',
+                            green: '#15803d',
+                            accent: '#facc15'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-header {
+            background: rgba(30, 27, 75, 0.92);
+            backdrop-filter: blur(10px);
+        }
+        .hero-gradient {
+            background: linear-gradient(180deg, rgba(30,27,75,0.7) 0%, rgba(30,27,75,0.95) 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-header text-white transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-brand-orange flex items-center justify-between p-2 shadow-lg">
+                    <i class="fa-solid fa-mountain text-white text-xl"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-wider text-white">PRUSIK</span>
+                    <span class="block text-xs text-brand-orange font-medium -mt-1">NATURALEZA</span>
+                </div>
+            </a>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden md:flex items-center space-x-8 font-medium text-sm">
+                <a href="#inicio" class="hover:text-brand-orange transition">Inicio</a>
+                <a href="#nosotros" class="hover:text-brand-orange transition">Nosotros</a>
+                <a href="#instalaciones" class="hover:text-brand-orange transition">Instalaciones</a>
+                <a href="#capacitacion" class="hover:text-brand-orange transition">Seguridad y Equipo</a>
+                <a href="#pagos" class="hover:text-brand-orange transition text-brand-accent">Portal Pagos</a>
+                <a href="#contacto" class="bg-brand-orange hover:bg-brand-darkOrange text-white px-5 py-2.5 rounded-full font-semibold transition shadow-md">Contactar</a>
+            </nav>
+
+            <!-- Boton Menu Mobile -->
+            <button id="menuBtn" class="md:hidden text-2xl text-white focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Menu Desplegable Mobile -->
+        <div id="mobileMenu" class="hidden md:hidden bg-brand-blue border-t border-slate-800 px-4 pt-3 pb-6 space-y-3">
+            <a href="#inicio" class="block text-white py-2 hover:text-brand-orange">Inicio</a>
+            <a href="#nosotros" class="block text-white py-2 hover:text-brand-orange">Nosotros</a>
+            <a href="#instalaciones" class="block text-white py-2 hover:text-brand-orange">Instalaciones</a>
+            <a href="#capacitacion" class="block text-white py-2 hover:text-brand-orange">Seguridad y Equipo</a>
+            <a href="#pagos" class="block text-brand-accent font-semibold py-2">Portal de Pagos</a>
+            <a href="#contacto" class="block bg-brand-orange text-center text-white py-2.5 rounded-xl font-bold">Contactar</a>
+        </div>
+    </header>
+
+    <!-- Banner Instalación PWA (App) -->
+    <div id="pwaBanner" class="hidden fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-96 bg-brand-blue text-white p-4 rounded-2xl shadow-2xl z-50 border border-slate-700 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <i class="fa-solid fa-mobile-screen-button text-brand-orange text-2xl"></i>
+            <div>
+                <h4 class="font-bold text-sm">Instalar App Prusik</h4>
+                <p class="text-xs text-slate-300">Acceso rápido y sin internet</p>
+            </div>
+        </div>
+        <button id="installAppBtn" class="bg-brand-orange hover:bg-brand-darkOrange text-xs font-bold px-3 py-2 rounded-lg">Instalar</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-20 hero-gradient text-white overflow-hidden">
+        <div class="absolute inset-0 -z-10 bg-slate-900">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&fit=crop" class="w-full h-full object-cover opacity-30" alt="Prusik Naturaleza Predio">
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 text-center py-20">
+            <span class="inline-block bg-brand-orange/20 border border-brand-orange/40 text-brand-orange font-semibold px-4 py-1.5 rounded-full text-sm mb-6">
+                Estancia Loma Pampa · Azul, Prov. Bs. As.
+            </span>
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                Aventura, Organización y Tranquilidad Absoluta
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed">
+                Brindamos un servicio integral en viajes de egresados, salidas educativas y jornadas de aventura con atención gastronómica casera y máxima preparación profesional en seguridad en altura.
+            </p>
+           
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#pagos" class="w-full sm:w-auto bg-brand-orange hover:bg-brand-darkOrange text-white font-bold px-8 py-4 rounded-xl text-lg shadow-xl transition transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-credit-card mr-2"></i> Portal Egresados
+                </a>
+                <a href="#nosotros" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-semibold px-8 py-4 rounded-xl text-lg border border-white/20 transition">
+                    Conocer las Propuestas
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Propuesta de Valor -->
+    <section class="py-16 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 flex items-start space-x-4">
+                <div class="p-3 bg-orange-100 text-brand-orange rounded-xl"><i class="fa-solid fa-shield-halved text-2xl"></i></div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1">Cuidado y Organización</h3>
+                    <p class="text-slate-600 text-sm">Acompañamiento continuo con coordinadores profesionales y profesores de educación física.</p>
+                </div>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 flex items-start space-x-4">
+                <div class="p-3 bg-blue-100 text-brand-blue rounded-xl"><i class="fa-solid fa-utensils text-2xl"></i></div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1">Servicio Gastronómico</h3>
+                    <p class="text-slate-600 text-sm">Comidas caseras elaboradas en el predio, desayunos, meriendas y viandas completas.</p>
+                </div>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 flex items-start space-x-4">
+                <div class="p-3 bg-green-100 text-brand-green rounded-xl"><i class="fa-solid fa-tree text-2xl"></i></div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1">Infraestructura Propia</h3>
+                    <p class="text-slate-600 text-sm">Dormis, casona, sector de acampe iluminado, salón cubierto para 250 personas y tirolesas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Nosotros y Equipo -->
+    <section id="nosotros" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-orange font-bold text-sm tracking-widest uppercase">NUESTRO EQUIPO</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-4">Profesionales Comprometidos con el Cuidado</h2>
+                <p class="text-slate-600">Bajo la dirección de Emilio Ferrazzuolo, nuestro equipo está conformado por profesionales altamente capacitados que priorizan el bienestar y la seguridad de cada participante.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <h3 class="font-bold text-xl text-brand-blue mb-2"><i class="fa-solid fa-user-check text-brand-orange mr-2"></i> Coordinación Especializada</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Nos encargamos de toda la logística de la estadía para que tanto las familias como las instituciones docentes disfruten de una experiencia totalmente libre de preocupaciones.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <h3 class="font-bold text-xl text-brand-blue mb-2"><i class="fa-solid fa-person-hiking text-brand-orange mr-2"></i> Parque Aéreo y Aventura</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Circuitos de puentes colgantes sobre el arroyo, tirolesas de 50 y 100 metros y actividades adaptadas a cada grupo etario.</p>
+                    </div>
+                </div>
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?w=800&fit=crop" alt="Equipo Prusik" class="w-full h-96 object-cover">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-6 text-white">
+                        <span class="font-bold text-lg">Staff Oficial Prusik Naturaleza</span>
+                        <p class="text-xs text-slate-300">Equipamiento homologado e instructores en constante actualización</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Capacitación y Seguridad -->
+    <section id="capacitacion" class="py-20 bg-brand-blue text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-brand-orange font-bold text-sm tracking-widest uppercase">CAPACITACIÓN CONTINUA</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-6">Prácticas Anuales Teóricas y Reales de Rescate</h2>
+                    <p class="text-slate-300 mb-6 leading-relaxed">
+                        Todo nuestro staff participa año tras año de capacitaciones obligatorias sobre servicios verticales, protocolos de trabajo en altura y maniobras prácticas de rescate sobre puentes colgantes y tirolesas.
+                    </p>
+                    <ul class="space-y-3 text-slate-200 text-sm mb-8">
+                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-brand-orange mr-3"></i> Equipamiento técnico individual homologado (cascos, arneses, mosquetones).</li>
+                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-brand-orange mr-3"></i> Maniobras dinámicas de evacuación y asistencia suspendida.</li>
+                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-brand-orange mr-3"></i> Protocolos de primeros auxilios en zonas agrestes.</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 shadow-xl">
+                    <div class="text-center">
+                        <i class="fa-solid fa-award text-5xl text-brand-orange mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Tranquilidad Garantizada</h3>
+                        <p class="text-slate-400 text-sm">Capacitamos constantemente a nuestros guías para ofrecer la máxima seguridad con la calidez humana que nos distingue.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portal de Pagos (Simulador) -->
+    <section id="pagos" class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-brand-orange font-bold text-sm tracking-widest uppercase">PORTAL DE EGRESADOS</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-4">Gestión de Cuotas de Viajes</h2>
+                <p class="text-slate-600">Consultá el estado de cuenta e informá los pagos de tu viaje de forma rápida y transparente.</p>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-lg">
+                <form id="paymentForm" onsubmit="event.preventDefault(); document.getElementById('paymentResult').classList.remove('hidden');" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">DNI del Alumno/a</label>
+                            <input type="text" required placeholder="Ingrese el DNI sin puntos" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Institución / Contingente</label>
+                            <input type="text" required placeholder="Ej: Colegio Libertas" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-brand-orange hover:bg-brand-darkOrange text-white font-bold py-4 rounded-xl transition shadow-md text-center">
+                        Consultar Estado de Cuotas
+                    </button>
+                </form>
+
+                <div id="paymentResult" class="hidden mt-8 pt-8 border-t border-slate-200">
+                    <div class="bg-green-50 border border-green-200 p-4 rounded-xl mb-6 text-green-800 text-sm flex items-center">
+                        <i class="fa-solid fa-circle-check text-green-600 text-xl mr-3"></i>
+                        <span>Alumno encontrado. Sistema listo para registro de transferencia / MercadoPago.</span>
+                    </div>
+
+                    <div class="flex justify-between items-center bg-white p-4 rounded-xl border border-slate-200 mb-4">
+                        <div>
+                            <span class="text-xs text-slate-400 uppercase font-bold">Cuota 01</span>
+                            <p class="font-bold text-slate-800">Viaje de Egresados Estancia Loma Pampa</p>
+                        </div>
+                        <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full">PAGADA</span>
+                    </div>
+
+                    <div class="flex justify-between items-center bg-white p-4 rounded-xl border border-slate-200 mb-6">
+                        <div>
+                            <span class="text-xs text-slate-400 uppercase font-bold">Cuota 02</span>
+                            <p class="font-bold text-slate-800">Vencimiento: Próximo mes</p>
+                        </div>
+                        <a href="https://wa.me/5492281304869?text=Hola!%20Quiero%20informar%20el%20pago%20de%20la%20cuota" target="_blank" class="bg-brand-orange text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-brand-darkOrange">
+                            Informar Pago
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contacto -->
+    <footer id="contacto" class="bg-brand-blue text-white pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+            <div>
+                <h3 class="text-2xl font-bold mb-4">PRUSIK <span class="text-brand-orange text-sm block font-normal">NATURALEZA</span></h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                    Servicio integral de aventura, turismo educativo y viajes de egresados en Estancia Loma Pampa, Azul, Provincia de Buenos Aires.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-4 text-brand-orange">Contacto Directo</h4>
+                <p class="text-slate-300 text-sm mb-2"><i class="fa-solid fa-location-dot text-brand-orange mr-2"></i> Estancia Loma Pampa, Azul, Bs. As.</p>
+                <p class="text-slate-300 text-sm mb-2"><i class="fa-brands fa-whatsapp text-brand-orange mr-2"></i> 2281-304869</p>
+                <p class="text-slate-300 text-sm"><i class="fa-brands fa-instagram text-brand-orange mr-2"></i> @Prusik_naturaleza</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-4 text-brand-orange">Ubicación</h4>
+                <a href="https://maps.google.com" target="_blank" class="block bg-slate-800 p-4 rounded-2xl border border-slate-700 hover:border-brand-orange transition text-center text-sm text-slate-300">
+                    <i class="fa-solid fa-map-location-dot text-3xl text-brand-orange mb-2"></i>
+                    <span class="block font-semibold text-white">Abrir en Google Maps</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
+            © 2026 Prusik Naturaleza. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/5492281304869?text=Hola!%20Quiero%20consultar%20por%20las%20propuestas%20de%20Prusik%20Naturaleza" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-2xl hover:bg-green-600 transition z-50">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts de Interacción y PWA -->
+    <script>
+        // Toggle Menu Mobile
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Simulación PWA Prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('pwaBanner').classList.remove('hidden');
+        });
+
+        document.getElementById('installAppBtn').addEventListener('click', () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(() => {
+                    document.getElementById('pwaBanner').classList.add('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html> 
