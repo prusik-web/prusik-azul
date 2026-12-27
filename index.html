@@ -1,310 +1,449 @@
-<script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            orange: '#f97316',
-                            darkOrange: '#ea580c',
-                            blue: '#1e1b4b',
-                            lightBlue: '#312e81',
-                            green: '#15803d',
-                            accent: '#facc15'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .glass-header {
-            background: rgba(30, 27, 75, 0.92);
-            backdrop-filter: blur(10px);
-        }
-        .hero-gradient {
-            background: linear-gradient(180deg, rgba(30,27,75,0.7) 0%, rgba(30,27,75,0.95) 100%);
-        }
-    </style>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prusik Naturaleza | App de Egresados</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #f1f5f9;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .app-shell {
+      max-width: 460px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #ffffff;
+      box-shadow: 0 0 30px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
-
-    <!-- Header / Navbar -->
-    <header class="fixed top-0 left-0 right-0 z-50 glass-header text-white transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="#" class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-full bg-brand-orange flex items-center justify-between p-2 shadow-lg">
-                    <i class="fa-solid fa-mountain text-white text-xl"></i>
-                </div>
-                <div>
-                    <span class="text-xl font-extrabold tracking-wider text-white">PRUSIK</span>
-                    <span class="block text-xs text-brand-orange font-medium -mt-1">NATURALEZA</span>
-                </div>
-            </a>
-
-            <!-- Menu Desktop -->
-            <nav class="hidden md:flex items-center space-x-8 font-medium text-sm">
-                <a href="#inicio" class="hover:text-brand-orange transition">Inicio</a>
-                <a href="#nosotros" class="hover:text-brand-orange transition">Nosotros</a>
-                <a href="#instalaciones" class="hover:text-brand-orange transition">Instalaciones</a>
-                <a href="#capacitacion" class="hover:text-brand-orange transition">Seguridad y Equipo</a>
-                <a href="#pagos" class="hover:text-brand-orange transition text-brand-accent">Portal Pagos</a>
-                <a href="#contacto" class="bg-brand-orange hover:bg-brand-darkOrange text-white px-5 py-2.5 rounded-full font-semibold transition shadow-md">Contactar</a>
-            </nav>
-
-            <!-- Boton Menu Mobile -->
-            <button id="menuBtn" class="md:hidden text-2xl text-white focus:outline-none">
-                <i class="fa-solid fa-bars"></i>
-            </button>
+<body>
+  <div class="app-shell">
+    <header class="bg-[#0b3b6e] text-white px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-md">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-white text-[#0b3b6e] border-2 border-[#f97316] flex flex-col items-center justify-center leading-none shrink-0">
+          <span class="text-[9px] font-black tracking-tight">PRUSIK</span>
+          <span class="text-[6px] font-bold text-[#f97316]">NATURALEZA</span>
         </div>
-
-        <!-- Menu Desplegable Mobile -->
-        <div id="mobileMenu" class="hidden md:hidden bg-brand-blue border-t border-slate-800 px-4 pt-3 pb-6 space-y-3">
-            <a href="#inicio" class="block text-white py-2 hover:text-brand-orange">Inicio</a>
-            <a href="#nosotros" class="block text-white py-2 hover:text-brand-orange">Nosotros</a>
-            <a href="#instalaciones" class="block text-white py-2 hover:text-brand-orange">Instalaciones</a>
-            <a href="#capacitacion" class="block text-white py-2 hover:text-brand-orange">Seguridad y Equipo</a>
-            <a href="#pagos" class="block text-brand-accent font-semibold py-2">Portal de Pagos</a>
-            <a href="#contacto" class="block bg-brand-orange text-center text-white py-2.5 rounded-xl font-bold">Contactar</a>
+        <div>
+          <h1 class="text-sm font-extrabold leading-tight tracking-wide">PRUSIK NATURALEZA</h1>
+          <p class="text-[11px] text-blue-100">Servicio integral • Multiparque aéreo</p>
         </div>
+      </div>
+
+      <button id="btnAdminToggle" type="button" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5 transition">
+        <span id="adminIcon">🔒</span>
+        <span id="adminBtnLabel">Admin</span>
+      </button>
     </header>
 
-    <!-- Banner Instalación PWA (App) -->
-    <div id="pwaBanner" class="hidden fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-96 bg-brand-blue text-white p-4 rounded-2xl shadow-2xl z-50 border border-slate-700 flex items-center justify-between">
-        <div class="flex items-center space-x-3">
-            <i class="fa-solid fa-mobile-screen-button text-brand-orange text-2xl"></i>
+    <main class="flex-1 p-4 pb-24 overflow-y-auto">
+      <section id="viewHome" class="space-y-4">
+        <div class="rounded-2xl bg-gradient-to-br from-[#0b3b6e] to-[#1d4ed8] text-white p-5 shadow-lg">
+          <span class="inline-block bg-[#f97316] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-2">
+            Destacado • Pagos 2027
+          </span>
+          <h2 class="text-xl font-extrabold leading-tight">Viajes de Egresados</h2>
+          <p class="text-xs text-blue-100 mt-1.5">
+            Aventura, seguridad y servicio integral en Estancia Loma Pampa (RN3 Km 310, Azul).
+          </p>
+
+          <div class="grid grid-cols-2 gap-2 mt-4">
+            <button type="button" onclick="openEgresados('Jornada Extendida')" class="bg-white text-[#0b3b6e] font-bold text-xs py-2.5 px-3 rounded-xl shadow hover:bg-blue-50 transition text-left">
+              <div class="text-[#f97316] text-[10px] uppercase">Opción 1</div>
+              Jornada Extendida
+            </button>
+            <button type="button" onclick="openEgresados('Campamento')" class="bg-white text-[#0b3b6e] font-bold text-xs py-2.5 px-3 rounded-xl shadow hover:bg-blue-50 transition text-left">
+              <div class="text-[#f97316] text-[10px] uppercase">Opción 2</div>
+              Campamento
+            </button>
+          </div>
+
+          <button type="button" onclick="showView('viewPagos')" class="w-full mt-3 bg-[#f97316] hover:bg-orange-600 text-white font-bold text-sm py-3 rounded-xl shadow transition">
+            Informar pago / Subir comprobante →
+          </button>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5 px-1">
+            Nuestras Propuestas
+          </h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="text-lg mb-1">🧗</div>
+              <h4 class="font-bold text-[#0b3b6e] text-sm">Medias Jornadas</h4>
+              <p class="text-[11px] text-slate-600 mt-0.5">Aventura y dinámicas en el multiparque aéreo.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="text-lg mb-1">🏕️</div>
+              <h4 class="font-bold text-[#0b3b6e] text-sm">Jornadas Completas</h4>
+              <p class="text-[11px] text-slate-600 mt-0.5">Experiencia integral con profesores de educación física.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="text-lg mb-1">🔥</div>
+              <h4 class="font-bold text-[#0b3b6e] text-sm">Jornadas Extendidas</h4>
+              <p class="text-[11px] text-slate-600 mt-0.5">Actividades de aventura, recreación y cierre grupal.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="text-lg mb-1">⚽</div>
+              <h4 class="font-bold text-[#0b3b6e] text-sm">Giras Deportivas</h4>
+              <p class="text-[11px] text-slate-600 mt-0.5">Servicio integral para clubes, equipos e instituciones.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-orange-50 border border-orange-200 rounded-xl p-3.5 text-xs text-slate-700 space-y-1">
+          <div class="font-bold text-[#0b3b6e]">Seguridad y equipo de trabajo</div>
+          <p>Equipamiento certificado y homologado, seguros Sancor Seguros y acompañamiento permanente de profesores y profesoras de educación física.</p>
+        </div>
+
+        <div class="text-center text-[11px] text-slate-500 pt-2 space-y-1">
+          <div>Instagram: <strong class="text-[#0b3b6e]">@Prusik_naturaleza</strong> • Tel: <strong class="text-[#0b3b6e]">2281-304869</strong></div>
+          <div>Estancia Loma Pampa • RN3 Km 310, Azul</div>
+        </div>
+      </section>
+
+      <section id="viewPagos" class="hidden space-y-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-[#0b3b6e]">Pagos Viaje de Egresados</h2>
+          <p class="text-xs text-slate-500">Demo local: se guarda solo en este navegador.</p>
+        </div>
+
+        <form id="paymentForm" class="space-y-3 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="payModalidad">Modalidad del viaje</label>
+            <select id="payModalidad" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:border-[#0b3b6e]">
+              <option value="Jornada Extendida">Jornada Extendida (Servicio integral)</option>
+              <option value="Campamento">Campamento (Servicio integral)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="payEscuela">Escuela / Institución</label>
+            <input type="text" id="payEscuela" placeholder="Ej: Colegio San Antonio" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#0b3b6e]" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="payAlumno">Nombre y apellido del alumno/a</label>
+            <input type="text" id="payAlumno" placeholder="Ej: Juan Pérez" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#0b3b6e]" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
             <div>
-                <h4 class="font-bold text-sm">Instalar App Prusik</h4>
-                <p class="text-xs text-slate-300">Acceso rápido y sin internet</p>
-            </div>
-        </div>
-        <button id="installAppBtn" class="bg-brand-orange hover:bg-brand-darkOrange text-xs font-bold px-3 py-2 rounded-lg">Instalar</button>
-    </div>
-
-    <!-- Hero Section -->
-    <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-20 hero-gradient text-white overflow-hidden">
-        <div class="absolute inset-0 -z-10 bg-slate-900">
-            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&fit=crop" class="w-full h-full object-cover opacity-30" alt="Prusik Naturaleza Predio">
-        </div>
-
-        <div class="max-w-5xl mx-auto px-4 text-center py-20">
-            <span class="inline-block bg-brand-orange/20 border border-brand-orange/40 text-brand-orange font-semibold px-4 py-1.5 rounded-full text-sm mb-6">
-                Estancia Loma Pampa · Azul, Prov. Bs. As.
-            </span>
-            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
-                Aventura, Organización y Tranquilidad Absoluta
-            </h1>
-            <p class="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed">
-                Brindamos un servicio integral en viajes de egresados, salidas educativas y jornadas de aventura con atención gastronómica casera y máxima preparación profesional en seguridad en altura.
-            </p>
-           
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#pagos" class="w-full sm:w-auto bg-brand-orange hover:bg-brand-darkOrange text-white font-bold px-8 py-4 rounded-xl text-lg shadow-xl transition transform hover:-translate-y-0.5">
-                    <i class="fa-solid fa-credit-card mr-2"></i> Portal Egresados
-                </a>
-                <a href="#nosotros" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-semibold px-8 py-4 rounded-xl text-lg border border-white/20 transition">
-                    Conocer las Propuestas
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Propuesta de Valor -->
-    <section class="py-16 bg-white border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 flex items-start space-x-4">
-                <div class="p-3 bg-orange-100 text-brand-orange rounded-xl"><i class="fa-solid fa-shield-halved text-2xl"></i></div>
-                <div>
-                    <h3 class="font-bold text-lg mb-1">Cuidado y Organización</h3>
-                    <p class="text-slate-600 text-sm">Acompañamiento continuo con coordinadores profesionales y profesores de educación física.</p>
-                </div>
-            </div>
-            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 flex items-start space-x-4">
-                <div class="p-3 bg-blue-100 text-brand-blue rounded-xl"><i class="fa-solid fa-utensils text-2xl"></i></div>
-                <div>
-                    <h3 class="font-bold text-lg mb-1">Servicio Gastronómico</h3>
-                    <p class="text-slate-600 text-sm">Comidas caseras elaboradas en el predio, desayunos, meriendas y viandas completas.</p>
-                </div>
-            </div>
-            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 flex items-start space-x-4">
-                <div class="p-3 bg-green-100 text-brand-green rounded-xl"><i class="fa-solid fa-tree text-2xl"></i></div>
-                <div>
-                    <h3 class="font-bold text-lg mb-1">Infraestructura Propia</h3>
-                    <p class="text-slate-600 text-sm">Dormis, casona, sector de acampe iluminado, salón cubierto para 250 personas y tirolesas.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Sección Nosotros y Equipo -->
-    <section id="nosotros" class="py-20 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-brand-orange font-bold text-sm tracking-widest uppercase">NUESTRO EQUIPO</span>
-                <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-4">Profesionales Comprometidos con el Cuidado</h2>
-                <p class="text-slate-600">Bajo la dirección de Emilio Ferrazzuolo, nuestro equipo está conformado por profesionales altamente capacitados que priorizan el bienestar y la seguridad de cada participante.</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6">
-                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                        <h3 class="font-bold text-xl text-brand-blue mb-2"><i class="fa-solid fa-user-check text-brand-orange mr-2"></i> Coordinación Especializada</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">Nos encargamos de toda la logística de la estadía para que tanto las familias como las instituciones docentes disfruten de una experiencia totalmente libre de preocupaciones.</p>
-                    </div>
-                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                        <h3 class="font-bold text-xl text-brand-blue mb-2"><i class="fa-solid fa-person-hiking text-brand-orange mr-2"></i> Parque Aéreo y Aventura</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">Circuitos de puentes colgantes sobre el arroyo, tirolesas de 50 y 100 metros y actividades adaptadas a cada grupo etario.</p>
-                    </div>
-                </div>
-                <div class="relative rounded-3xl overflow-hidden shadow-2xl">
-                    <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?w=800&fit=crop" alt="Equipo Prusik" class="w-full h-96 object-cover">
-                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-6 text-white">
-                        <span class="font-bold text-lg">Staff Oficial Prusik Naturaleza</span>
-                        <p class="text-xs text-slate-300">Equipamiento homologado e instructores en constante actualización</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Sección Capacitación y Seguridad -->
-    <section id="capacitacion" class="py-20 bg-brand-blue text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div>
-                    <span class="text-brand-orange font-bold text-sm tracking-widest uppercase">CAPACITACIÓN CONTINUA</span>
-                    <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-6">Prácticas Anuales Teóricas y Reales de Rescate</h2>
-                    <p class="text-slate-300 mb-6 leading-relaxed">
-                        Todo nuestro staff participa año tras año de capacitaciones obligatorias sobre servicios verticales, protocolos de trabajo en altura y maniobras prácticas de rescate sobre puentes colgantes y tirolesas.
-                    </p>
-                    <ul class="space-y-3 text-slate-200 text-sm mb-8">
-                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-brand-orange mr-3"></i> Equipamiento técnico individual homologado (cascos, arneses, mosquetones).</li>
-                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-brand-orange mr-3"></i> Maniobras dinámicas de evacuación y asistencia suspendida.</li>
-                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-brand-orange mr-3"></i> Protocolos de primeros auxilios en zonas agrestes.</li>
-                    </ul>
-                </div>
-                <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 shadow-xl">
-                    <div class="text-center">
-                        <i class="fa-solid fa-award text-5xl text-brand-orange mb-4"></i>
-                        <h3 class="text-2xl font-bold mb-2">Tranquilidad Garantizada</h3>
-                        <p class="text-slate-400 text-sm">Capacitamos constantemente a nuestros guías para ofrecer la máxima seguridad con la calidez humana que nos distingue.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Portal de Pagos (Simulador) -->
-    <section id="pagos" class="py-20 bg-white">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <span class="text-brand-orange font-bold text-sm tracking-widest uppercase">PORTAL DE EGRESADOS</span>
-                <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-4">Gestión de Cuotas de Viajes</h2>
-                <p class="text-slate-600">Consultá el estado de cuenta e informá los pagos de tu viaje de forma rápida y transparente.</p>
-            </div>
-
-            <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-lg">
-                <form id="paymentForm" onsubmit="event.preventDefault(); document.getElementById('paymentResult').classList.remove('hidden');" class="space-y-6">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-2">DNI del Alumno/a</label>
-                            <input type="text" required placeholder="Ingrese el DNI sin puntos" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-orange focus:outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-2">Institución / Contingente</label>
-                            <input type="text" required placeholder="Ej: Colegio Libertas" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-orange focus:outline-none">
-                        </div>
-                    </div>
-
-                    <button type="submit" class="w-full bg-brand-orange hover:bg-brand-darkOrange text-white font-bold py-4 rounded-xl transition shadow-md text-center">
-                        Consultar Estado de Cuotas
-                    </button>
-                </form>
-
-                <div id="paymentResult" class="hidden mt-8 pt-8 border-t border-slate-200">
-                    <div class="bg-green-50 border border-green-200 p-4 rounded-xl mb-6 text-green-800 text-sm flex items-center">
-                        <i class="fa-solid fa-circle-check text-green-600 text-xl mr-3"></i>
-                        <span>Alumno encontrado. Sistema listo para registro de transferencia / MercadoPago.</span>
-                    </div>
-
-                    <div class="flex justify-between items-center bg-white p-4 rounded-xl border border-slate-200 mb-4">
-                        <div>
-                            <span class="text-xs text-slate-400 uppercase font-bold">Cuota 01</span>
-                            <p class="font-bold text-slate-800">Viaje de Egresados Estancia Loma Pampa</p>
-                        </div>
-                        <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full">PAGADA</span>
-                    </div>
-
-                    <div class="flex justify-between items-center bg-white p-4 rounded-xl border border-slate-200 mb-6">
-                        <div>
-                            <span class="text-xs text-slate-400 uppercase font-bold">Cuota 02</span>
-                            <p class="font-bold text-slate-800">Vencimiento: Próximo mes</p>
-                        </div>
-                        <a href="https://wa.me/5492281304869?text=Hola!%20Quiero%20informar%20el%20pago%20de%20la%20cuota" target="_blank" class="bg-brand-orange text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-brand-darkOrange">
-                            Informar Pago
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer / Contacto -->
-    <footer id="contacto" class="bg-brand-blue text-white pt-16 pb-8 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-            <div>
-                <h3 class="text-2xl font-bold mb-4">PRUSIK <span class="text-brand-orange text-sm block font-normal">NATURALEZA</span></h3>
-                <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                    Servicio integral de aventura, turismo educativo y viajes de egresados en Estancia Loma Pampa, Azul, Provincia de Buenos Aires.
-                </p>
+              <label class="block text-xs font-bold text-slate-700 mb-1" for="payCuota">Cuota</label>
+              <select id="payCuota" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#0b3b6e]">
+                <option value="Seña">Seña</option>
+                <option value="Cuota 1">Cuota 1</option>
+                <option value="Cuota 2">Cuota 2</option>
+                <option value="Cuota 3">Cuota 3</option>
+                <option value="Cuota 4">Cuota 4</option>
+                <option value="Cuota 5">Cuota 5</option>
+                <option value="Cuota 6">Cuota 6</option>
+              </select>
             </div>
             <div>
-                <h4 class="font-bold text-lg mb-4 text-brand-orange">Contacto Directo</h4>
-                <p class="text-slate-300 text-sm mb-2"><i class="fa-solid fa-location-dot text-brand-orange mr-2"></i> Estancia Loma Pampa, Azul, Bs. As.</p>
-                <p class="text-slate-300 text-sm mb-2"><i class="fa-brands fa-whatsapp text-brand-orange mr-2"></i> 2281-304869</p>
-                <p class="text-slate-300 text-sm"><i class="fa-brands fa-instagram text-brand-orange mr-2"></i> @Prusik_naturaleza</p>
+              <label class="block text-xs font-bold text-slate-700 mb-1" for="payMonto">Monto abonado ($)</label>
+              <input type="number" id="payMonto" placeholder="Ej: 45000" min="1" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#0b3b6e]" />
             </div>
-            <div>
-                <h4 class="font-bold text-lg mb-4 text-brand-orange">Ubicación</h4>
-                <a href="https://maps.google.com" target="_blank" class="block bg-slate-800 p-4 rounded-2xl border border-slate-700 hover:border-brand-orange transition text-center text-sm text-slate-300">
-                    <i class="fa-solid fa-map-location-dot text-3xl text-brand-orange mb-2"></i>
-                    <span class="block font-semibold text-white">Abrir en Google Maps</span>
-                </a>
-            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="payTelefono">Teléfono de contacto del adulto</label>
+            <input type="tel" id="payTelefono" placeholder="Ej: 2281 123456" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#0b3b6e]" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="payArchivo">Comprobante (foto o PDF, máx. 2 MB)</label>
+            <input type="file" id="payArchivo" accept="image/*,application/pdf" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#0b3b6e] file:text-white file:font-semibold" />
+          </div>
+
+          <button type="submit" class="w-full bg-[#f97316] hover:bg-orange-600 text-white font-extrabold text-sm py-3 rounded-xl shadow transition">
+            Enviar comprobante
+          </button>
+        </form>
+
+        <div id="paymentMsg" class="hidden rounded-xl p-3 text-xs font-medium"></div>
+      </section>
+
+      <section id="viewAdminLogin" class="hidden space-y-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center space-y-3 mt-6">
+          <div class="text-3xl">🔒</div>
+          <h2 class="text-lg font-extrabold text-[#0b3b6e]">Panel Privado Prusik</h2>
+          <p class="text-xs text-slate-500">Ingresá tu clave para revisar comprobantes de esta demo.</p>
+          <input type="password" id="adminPassInput" placeholder="Clave de acceso" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm text-center focus:outline-none focus:border-[#0b3b6e]" />
+          <button type="button" onclick="loginAdmin()" class="w-full bg-[#0b3b6e] hover:bg-blue-900 text-white font-bold text-sm py-2.5 rounded-xl transition">
+            Ingresar
+          </button>
+          <p id="loginError" class="hidden text-xs text-red-600 font-semibold">Clave incorrecta.</p>
+        </div>
+      </section>
+
+      <section id="viewAdminPanel" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#0b3b6e]">Control de Pagos</h2>
+            <p class="text-xs text-slate-500">Aprobá, rechazá o eliminá pruebas.</p>
+          </div>
+          <button type="button" onclick="logoutAdmin()" class="text-xs font-bold text-red-600 bg-red-50 px-3 py-1.5 rounded-lg">Salir</button>
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
-            © 2026 Prusik Naturaleza. Todos los derechos reservados.
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+            <div class="text-[10px] font-bold text-amber-700 uppercase">Pendientes</div>
+            <div id="statPendientes" class="text-base font-extrabold text-amber-900">0</div>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-xl p-2.5">
+            <div class="text-[10px] font-bold text-green-700 uppercase">Aprobados</div>
+            <div id="statAprobados" class="text-base font-extrabold text-green-900">0</div>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-2.5">
+            <div class="text-[10px] font-bold text-[#0b3b6e] uppercase">Total $</div>
+            <div id="statTotal" class="text-sm font-extrabold text-[#0b3b6e]">$0</div>
+          </div>
         </div>
-    </footer>
 
-    <!-- Botón Flotante de WhatsApp -->
-    <a href="https://wa.me/5492281304869?text=Hola!%20Quiero%20consultar%20por%20las%20propuestas%20de%20Prusik%20Naturaleza" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-2xl hover:bg-green-600 transition z-50">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
+        <select id="adminFilter" onchange="renderAdminList()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+          <option value="Todos">Ver todos los comprobantes</option>
+          <option value="Pendiente">Solo pendientes</option>
+          <option value="Aprobado">Solo aprobados</option>
+          <option value="Rechazado">Solo rechazados</option>
+        </select>
 
-    <!-- Scripts de Interacción y PWA -->
-    <script>
-        // Toggle Menu Mobile
-        document.getElementById('menuBtn').addEventListener('click', function() {
-            document.getElementById('mobileMenu').classList.toggle('hidden');
+        <div id="adminList" class="space-y-2.5"></div>
+      </section>
+    </main>
+
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] bg-white border-t border-slate-200 flex justify-around py-2 z-30">
+      <button type="button" onclick="showView('viewHome')" id="navHome" class="flex flex-col items-center text-[11px] font-bold text-[#0b3b6e] px-4 py-1">
+        <span class="text-lg leading-none mb-0.5">🏠</span>
+        Inicio
+      </button>
+      <button type="button" onclick="showView('viewPagos')" id="navPagos" class="flex flex-col items-center text-[11px] font-bold text-slate-400 px-4 py-1">
+        <span class="text-lg leading-none mb-0.5">💳</span>
+        Pagar Viaje
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const ADMIN_PASSWORD = "prusik2027";
+    const STORAGE_KEY = "prusik_comprobantes_v2";
+    const MAX_FILE_BYTES = 2 * 1024 * 1024;
+    let isAdminLoggedIn = false;
+
+    function escapeText(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function isSafeDataUrl(url) {
+      return typeof url === "string" &&
+        (url.startsWith("data:image/") || url.startsWith("data:application/pdf"));
+    }
+
+    function getPayments() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function savePayments(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function syncAdminButton() {
+      document.getElementById("adminIcon").textContent = isAdminLoggedIn ? "🔓" : "🔒";
+      document.getElementById("adminBtnLabel").textContent = isAdminLoggedIn ? "Panel" : "Admin";
+    }
+
+    function showView(viewId) {
+      ["viewHome", "viewPagos", "viewAdminLogin", "viewAdminPanel"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      document.getElementById("navHome").classList.toggle("text-[#0b3b6e]", viewId === "viewHome");
+      document.getElementById("navHome").classList.toggle("text-slate-400", viewId !== "viewHome");
+      document.getElementById("navPagos").classList.toggle("text-[#f97316]", viewId === "viewPagos");
+      document.getElementById("navPagos").classList.toggle("text-slate-400", viewId !== "viewPagos");
+      syncAdminButton();
+    }
+
+    function openEgresados(modalidad) {
+      document.getElementById("payModalidad").value = modalidad;
+      showView("viewPagos");
+    }
+
+    document.getElementById("btnAdminToggle").addEventListener("click", () => {
+      if (isAdminLoggedIn) {
+        renderAdminList();
+        showView("viewAdminPanel");
+      } else {
+        showView("viewAdminLogin");
+      }
+    });
+
+    function loginAdmin() {
+      const val = document.getElementById("adminPassInput").value;
+      const err = document.getElementById("loginError");
+      if (val === ADMIN_PASSWORD) {
+        isAdminLoggedIn = true;
+        err.classList.add("hidden");
+        document.getElementById("adminPassInput").value = "";
+        renderAdminList();
+        showView("viewAdminPanel");
+      } else {
+        err.classList.remove("hidden");
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      showView("viewHome");
+    }
+
+    function showPaymentMsg(text, ok) {
+      const box = document.getElementById("paymentMsg");
+      box.textContent = text;
+      box.className = ok
+        ? "rounded-xl p-3 text-xs font-medium bg-green-50 border border-green-300 text-green-800"
+        : "rounded-xl p-3 text-xs font-medium bg-red-50 border border-red-300 text-red-800";
+      box.classList.remove("hidden");
+    }
+
+    document.getElementById("paymentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const file = document.getElementById("payArchivo").files[0];
+      if (!file) return;
+      if (file.size > MAX_FILE_BYTES) {
+        showPaymentMsg("El archivo supera los 2 MB. Elegí una foto o PDF más liviano.", false);
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const dataUrl = evt.target.result;
+        if (!isSafeDataUrl(dataUrl)) {
+          showPaymentMsg("Formato no permitido. Subí solo imagen o PDF.", false);
+          return;
+        }
+        const list = getPayments();
+        list.unshift({
+          id: Date.now(),
+          fecha: new Date().toLocaleDateString("es-AR"),
+          modalidad: document.getElementById("payModalidad").value,
+          escuela: document.getElementById("payEscuela").value.trim(),
+          alumno: document.getElementById("payAlumno").value.trim(),
+          cuota: document.getElementById("payCuota").value,
+          monto: Number(document.getElementById("payMonto").value),
+          telefono: document.getElementById("payTelefono").value.trim(),
+          archivoNombre: file.name,
+          archivoData: dataUrl,
+          estado: "Pendiente"
         });
+        try {
+          savePayments(list);
+          e.target.reset();
+          showPaymentMsg("Comprobante guardado en esta demo local. Queda pendiente de revisión.", true);
+        } catch {
+          showPaymentMsg("Se llenó el almacenamiento local del navegador. Borrá pruebas desde Admin.", false);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
 
-        // Simulación PWA Prompt
-        let deferredPrompt;
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            document.getElementById('pwaBanner').classList.remove('hidden');
-        });
+    function updateStatus(id, nuevoEstado) {
+      if (!isAdminLoggedIn) return;
+      const list = getPayments().map(item =>
+        item.id === id ? { ...item, estado: nuevoEstado } : item
+      );
+      savePayments(list);
+      renderAdminList();
+    }
 
-        document.getElementById('installAppBtn').addEventListener('click', () => {
-            if (deferredPrompt) {
-                deferredPrompt.prompt();
-                deferredPrompt.userChoice.then(() => {
-                    document.getElementById('pwaBanner').classList.add('hidden');
-                });
-            }
-        });
-    </script>
+    function deletePayment(id) {
+      if (!isAdminLoggedIn) return;
+      const list = getPayments().filter(item => item.id !== id);
+      savePayments(list);
+      renderAdminList();
+    }
+
+    function renderAdminList() {
+      const list = getPayments();
+      const filter = document.getElementById("adminFilter").value;
+
+      const pendientes = list.filter(i => i.estado === "Pendiente").length;
+      const aprobados = list.filter(i => i.estado === "Aprobado");
+      const total = aprobados.reduce((acc, i) => acc + (Number(i.monto) || 0), 0);
+
+      document.getElementById("statPendientes").textContent = pendientes;
+      document.getElementById("statAprobados").textContent = aprobados.length;
+      document.getElementById("statTotal").textContent = "$" + total.toLocaleString("es-AR");
+
+      const container = document.getElementById("adminList");
+      const filtered = filter === "Todos" ? list : list.filter(i => i.estado === filter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center text-xs text-slate-400 py-8 bg-slate-50 rounded-xl border border-dashed border-slate-300">No hay comprobantes en esta categoría.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const badgeColor =
+          item.estado === "Aprobado" ? "bg-green-100 text-green-800" :
+          item.estado === "Rechazado" ? "bg-red-100 text-red-800" :
+          "bg-amber-100 text-amber-800";
+
+        const safeUrl = isSafeDataUrl(item.archivoData) ? item.archivoData : "";
+        const isImg = safeUrl.startsWith("data:image/");
+        const previewHtml = isImg
+          ? `<img src="${safeUrl}" alt="Comprobante de ${escapeText(item.alumno)}" class="w-full h-36 object-contain bg-slate-100 rounded-lg border border-slate-200" />`
+          : (safeUrl
+              ? `<a href="${safeUrl}" download="${escapeText(item.archivoNombre || "comprobante.pdf")}" class="block text-center text-[#0b3b6e] font-bold underline py-2 bg-slate-50 rounded-lg">Descargar PDF: ${escapeText(item.archivoNombre)}</a>`
+              : `<div class="text-slate-400 italic">Archivo no disponible</div>`);
+
+        return `
+          <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm space-y-2 text-xs">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-[#0b3b6e] text-sm">${escapeText(item.alumno)}</div>
+                <div class="text-slate-500">${escapeText(item.escuela)} • ${escapeText(item.modalidad)}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeColor}">${escapeText(item.estado)}</span>
+            </div>
+
+            <div class="flex items-center justify-between text-slate-700 bg-slate-50 rounded-lg px-2.5 py-1.5">
+              <span><strong>${escapeText(item.cuota)}</strong> (${escapeText(item.fecha)})</span>
+              <span class="font-extrabold text-[#0b3b6e]">$${Number(item.monto || 0).toLocaleString("es-AR")}</span>
+            </div>
+
+            <div class="text-[11px] text-slate-500">Tel: ${escapeText(item.telefono)}</div>
+            ${previewHtml}
+
+            <div class="grid grid-cols-3 gap-1.5 pt-1">
+              <button type="button" onclick="updateStatus(${Number(item.id)}, 'Aprobado')" class="bg-green-600 hover:bg-green-700 text-white font-bold py-1.5 rounded-lg">
+                Aprobar
+              </button>
+              <button type="button" onclick="updateStatus(${Number(item.id)}, 'Rechazado')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold py-1.5 rounded-lg">
+                Rechazar
+              </button>
+              <button type="button" onclick="deletePayment(${Number(item.id)})" class="bg-red-100 hover:bg-red-200 text-red-700 font-bold py-1.5 rounded-lg">
+                Borrar
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+  </script>
 </body>
-</html> 
+</html>
