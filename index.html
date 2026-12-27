@@ -14,21 +14,25 @@
       max-width: 460px;
       margin: 0 auto;
       min-height: 100vh;
-      background: #ffffff; }
-     
+      background: #ffffff;
+      box-shadow: 0 0 30px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+</head>
 <body>
   <div class="app-shell">
     <header class="bg-[#0b3b6e] text-white px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-md">
       <div class="flex items-center gap-3">
-       <img src="./logo-prusik.png" alt="Prusik Naturaleza" class="w-10 h-10 rounded-full object-cover border-2 border-[#f97316] shrink-0" />
+        <img src="./logo-prusik.png" alt="Prusik Naturaleza" class="w-10 h-10 rounded-full object-cover border-2 border-[#f97316] shrink-0" />
         <div>
           <h1 class="text-sm font-extrabold leading-tight tracking-wide">PRUSIK NATURALEZA</h1>
           <p class="text-[11px] text-blue-100">Servicio integral • Multiparque aéreo</p>
         </div>
       </div>
-
-      <button id="btnAdminToggle" type="button" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5 transition">
-        <span id="adminIcon">🔒</span>
+      <button id="btnAdminToggle" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5 transition">
+        <span>🔒</span>
         <span id="adminBtnLabel">Admin</span>
       </button>
     </header>
@@ -43,49 +47,19 @@
           <p class="text-xs text-blue-100 mt-1.5">
             Aventura, seguridad y servicio integral en Estancia Loma Pampa (RN3 Km 310, Azul).
           </p>
-
           <div class="grid grid-cols-2 gap-2 mt-4">
-            <button type="button" onclick="openEgresados('Jornada Extendida')" class="bg-white text-[#0b3b6e] font-bold text-xs py-2.5 px-3 rounded-xl shadow hover:bg-blue-50 transition text-left">
+            <button onclick="openEgresados('Jornada Extendida')" class="bg-white text-[#0b3b6e] font-bold text-xs py-2.5 px-3 rounded-xl shadow hover:bg-blue-50 transition text-left">
               <div class="text-[#f97316] text-[10px] uppercase">Opción 1</div>
               Jornada Extendida
             </button>
-            <button type="button" onclick="openEgresados('Campamento')" class="bg-white text-[#0b3b6e] font-bold text-xs py-2.5 px-3 rounded-xl shadow hover:bg-blue-50 transition text-left">
+            <button onclick="openEgresados('Campamento')" class="bg-white text-[#0b3b6e] font-bold text-xs py-2.5 px-3 rounded-xl shadow hover:bg-blue-50 transition text-left">
               <div class="text-[#f97316] text-[10px] uppercase">Opción 2</div>
               Campamento
             </button>
           </div>
-
-          <button type="button" onclick="showView('viewPagos')" class="w-full mt-3 bg-[#f97316] hover:bg-orange-600 text-white font-bold text-sm py-3 rounded-xl shadow transition">
+          <button onclick="showView('viewPagos')" class="w-full mt-3 bg-[#f97316] hover:bg-orange-600 text-white font-bold text-sm py-3 rounded-xl shadow transition">
             Informar pago / Subir comprobante →
           </button>
-        </div>
-
-        <div>
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5 px-1">
-            Nuestras Propuestas
-          </h3>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-              <div class="text-lg mb-1">🧗</div>
-              <h4 class="font-bold text-[#0b3b6e] text-sm">Medias Jornadas</h4>
-              <p class="text-[11px] text-slate-600 mt-0.5">Aventura y dinámicas en el multiparque aéreo.</p>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-              <div class="text-lg mb-1">🏕️</div>
-              <h4 class="font-bold text-[#0b3b6e] text-sm">Jornadas Completas</h4>
-              <p class="text-[11px] text-slate-600 mt-0.5">Experiencia integral con profesores de educación física.</p>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-              <div class="text-lg mb-1">🔥</div>
-              <h4 class="font-bold text-[#0b3b6e] text-sm">Jornadas Extendidas</h4>
-              <p class="text-[11px] text-slate-600 mt-0.5">Actividades de aventura, recreación y cierre grupal.</p>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-              <div class="text-lg mb-1">⚽</div>
-              <h4 class="font-bold text-[#0b3b6e] text-sm">Giras Deportivas</h4>
-              <p class="text-[11px] text-slate-600 mt-0.5">Servicio integral para clubes, equipos e instituciones.</p>
-            </div>
-          </div>
         </div>
 
         <div class="bg-orange-50 border border-orange-200 rounded-xl p-3.5 text-xs text-slate-700 space-y-1">
@@ -100,174 +74,74 @@
       </section>
 
       <section id="viewPagos" class="hidden space-y-4">
-        <div>
-          <h2 class="text-lg font-extrabold text-[#0b3b6e]">Pagos Viaje de Egresados</h2>
-          <p class="text-xs text-slate-500">Demo local: se guarda solo en este navegador.</p>
-        </div>
-
+        <h2 class="text-lg font-extrabold text-[#0b3b6e]">Pagos Viaje de Egresados</h2>
         <form id="paymentForm" class="space-y-3 bg-slate-50 border border-slate-200 rounded-2xl p-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1" for="payModalidad">Modalidad del viaje</label>
-            <select id="payModalidad" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:border-[#0b3b6e]">
-              <option value="Jornada Extendida">Jornada Extendida (Servicio integral)</option>
-              <option value="Campamento">Campamento (Servicio integral)</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1" for="payEscuela">Escuela / Institución</label>
-            <input type="text" id="payEscuela" placeholder="Ej: Colegio San Antonio" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#0b3b6e]" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1" for="payAlumno">Nombre y apellido del alumno/a</label>
-            <input type="text" id="payAlumno" placeholder="Ej: Juan Pérez" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#0b3b6e]" />
-          </div>
-
+          <select id="payModalidad" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm">
+            <option value="Jornada Extendida">Jornada Extendida (Servicio integral)</option>
+            <option value="Campamento">Campamento (Servicio integral)</option>
+          </select>
+          <input type="text" id="payEscuela" placeholder="Escuela / Institución" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm" />
+          <input type="text" id="payAlumno" placeholder="Nombre y apellido del alumno/a" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm" />
           <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1" for="payCuota">Cuota</label>
-              <select id="payCuota" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#0b3b6e]">
-                <option value="Seña">Seña</option>
-                <option value="Cuota 1">Cuota 1</option>
-                <option value="Cuota 2">Cuota 2</option>
-                <option value="Cuota 3">Cuota 3</option>
-                <option value="Cuota 4">Cuota 4</option>
-                <option value="Cuota 5">Cuota 5</option>
-                <option value="Cuota 6">Cuota 6</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1" for="payMonto">Monto abonado ($)</label>
-              <input type="number" id="payMonto" placeholder="Ej: 45000" min="1" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#0b3b6e]" />
-            </div>
+            <select id="payCuota" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm">
+              <option value="Seña">Seña</option>
+              <option value="Cuota 1">Cuota 1</option>
+              <option value="Cuota 2">Cuota 2</option>
+              <option value="Cuota 3">Cuota 3</option>
+              <option value="Cuota 4">Cuota 4</option>
+              <option value="Cuota 5">Cuota 5</option>
+              <option value="Cuota 6">Cuota 6</option>
+            </select>
+            <input type="number" id="payMonto" placeholder="Monto ($)" min="1" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm" />
           </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1" for="payTelefono">Teléfono de contacto del adulto</label>
-            <input type="tel" id="payTelefono" placeholder="Ej: 2281 123456" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#0b3b6e]" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1" for="payArchivo">Comprobante (foto o PDF, máx. 2 MB)</label>
-            <input type="file" id="payArchivo" accept="image/*,application/pdf" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#0b3b6e] file:text-white file:font-semibold" />
-          </div>
-
+          <input type="tel" id="payTelefono" placeholder="Teléfono de contacto" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm" />
+          <input type="file" id="payArchivo" accept="image/*,application/pdf" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs" />
           <button type="submit" class="w-full bg-[#f97316] hover:bg-orange-600 text-white font-extrabold text-sm py-3 rounded-xl shadow transition">
             Enviar comprobante
           </button>
         </form>
-
-        <div id="paymentMsg" class="hidden rounded-xl p-3 text-xs font-medium"></div>
+        <div id="paymentSuccess" class="hidden bg-green-50 border border-green-300 text-green-800 rounded-xl p-3 text-xs font-medium">
+          ✅ Comprobante enviado correctamente.
+        </div>
       </section>
 
       <section id="viewAdminLogin" class="hidden space-y-4">
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center space-y-3 mt-6">
-          <div class="text-3xl">🔒</div>
           <h2 class="text-lg font-extrabold text-[#0b3b6e]">Panel Privado Prusik</h2>
-          <p class="text-xs text-slate-500">Ingresá tu clave para revisar comprobantes de esta demo.</p>
-          <input type="password" id="adminPassInput" placeholder="Clave de acceso" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm text-center focus:outline-none focus:border-[#0b3b6e]" />
-          <button type="button" onclick="loginAdmin()" class="w-full bg-[#0b3b6e] hover:bg-blue-900 text-white font-bold text-sm py-2.5 rounded-xl transition">
-            Ingresar
-          </button>
+          <input type="password" id="adminPassInput" placeholder="Clave de acceso" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm text-center" />
+          <button onclick="loginAdmin()" class="w-full bg-[#0b3b6e] text-white font-bold text-sm py-2.5 rounded-xl">Ingresar</button>
           <p id="loginError" class="hidden text-xs text-red-600 font-semibold">Clave incorrecta.</p>
         </div>
       </section>
 
       <section id="viewAdminPanel" class="hidden space-y-4">
         <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-lg font-extrabold text-[#0b3b6e]">Control de Pagos</h2>
-            <p class="text-xs text-slate-500">Aprobá, rechazá o eliminá pruebas.</p>
-          </div>
-          <button type="button" onclick="logoutAdmin()" class="text-xs font-bold text-red-600 bg-red-50 px-3 py-1.5 rounded-lg">Salir</button>
+          <h2 class="text-lg font-extrabold text-[#0b3b6e]">Control de Pagos</h2>
+          <button onclick="logoutAdmin()" class="text-xs font-bold text-red-600 bg-red-50 px-3 py-1.5 rounded-lg">Salir</button>
         </div>
-
-        <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5">
-            <div class="text-[10px] font-bold text-amber-700 uppercase">Pendientes</div>
-            <div id="statPendientes" class="text-base font-extrabold text-amber-900">0</div>
-          </div>
-          <div class="bg-green-50 border border-green-200 rounded-xl p-2.5">
-            <div class="text-[10px] font-bold text-green-700 uppercase">Aprobados</div>
-            <div id="statAprobados" class="text-base font-extrabold text-green-900">0</div>
-          </div>
-          <div class="bg-blue-50 border border-blue-200 rounded-xl p-2.5">
-            <div class="text-[10px] font-bold text-[#0b3b6e] uppercase">Total $</div>
-            <div id="statTotal" class="text-sm font-extrabold text-[#0b3b6e]">$0</div>
-          </div>
-        </div>
-
-        <select id="adminFilter" onchange="renderAdminList()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
-          <option value="Todos">Ver todos los comprobantes</option>
-          <option value="Pendiente">Solo pendientes</option>
-          <option value="Aprobado">Solo aprobados</option>
-          <option value="Rechazado">Solo rechazados</option>
-        </select>
-
         <div id="adminList" class="space-y-2.5"></div>
       </section>
     </main>
 
     <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] bg-white border-t border-slate-200 flex justify-around py-2 z-30">
-      <button type="button" onclick="showView('viewHome')" id="navHome" class="flex flex-col items-center text-[11px] font-bold text-[#0b3b6e] px-4 py-1">
-        <span class="text-lg leading-none mb-0.5">🏠</span>
-        Inicio
-      </button>
-      <button type="button" onclick="showView('viewPagos')" id="navPagos" class="flex flex-col items-center text-[11px] font-bold text-slate-400 px-4 py-1">
-        <span class="text-lg leading-none mb-0.5">💳</span>
-        Pagar Viaje
-      </button>
+      <button onclick="showView('viewHome')" class="flex flex-col items-center text-[11px] font-bold text-[#0b3b6e] px-4 py-1">🏠 Inicio</button>
+      <button onclick="showView('viewPagos')" class="flex flex-col items-center text-[11px] font-bold text-slate-400 px-4 py-1">💳 Pagar Viaje</button>
     </nav>
   </div>
 
   <script>
     const ADMIN_PASSWORD = "prusik2027";
-    const STORAGE_KEY = "prusik_comprobantes_v2";
-    const MAX_FILE_BYTES = 2 * 1024 * 1024;
+    const STORAGE_KEY = "prusik_comprobantes_v1";
     let isAdminLoggedIn = false;
 
-    function escapeText(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function isSafeDataUrl(url) {
-      return typeof url === "string" &&
-        (url.startsWith("data:image/") || url.startsWith("data:application/pdf"));
-    }
-
-    function getPayments() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function savePayments(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    }
-
-    function syncAdminButton() {
-      document.getElementById("adminIcon").textContent = isAdminLoggedIn ? "🔓" : "🔒";
-      document.getElementById("adminBtnLabel").textContent = isAdminLoggedIn ? "Panel" : "Admin";
-    }
+    function getPayments() { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+    function savePayments(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
 
     function showView(viewId) {
       ["viewHome", "viewPagos", "viewAdminLogin", "viewAdminPanel"].forEach(id => {
-        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+        document.getElementById(id).classList.add("hidden");
       });
-      document.getElementById("navHome").classList.toggle("text-[#0b3b6e]", viewId === "viewHome");
-      document.getElementById("navHome").classList.toggle("text-slate-400", viewId !== "viewHome");
-      document.getElementById("navPagos").classList.toggle("text-[#f97316]", viewId === "viewPagos");
-      document.getElementById("navPagos").classList.toggle("text-slate-400", viewId !== "viewPagos");
-      syncAdminButton();
+      document.getElementById(viewId).classList.remove("hidden");
     }
 
     function openEgresados(modalidad) {
@@ -276,21 +150,16 @@
     }
 
     document.getElementById("btnAdminToggle").addEventListener("click", () => {
-      if (isAdminLoggedIn) {
-        renderAdminList();
-        showView("viewAdminPanel");
-      } else {
-        showView("viewAdminLogin");
-      }
+      if (isAdminLoggedIn) { renderAdminList(); showView("viewAdminPanel"); }
+      else { showView("viewAdminLogin"); }
     });
 
     function loginAdmin() {
-      const val = document.getElementById("adminPassInput").value;
+      const val = document.getElementById("adminPassInput").value.trim();
       const err = document.getElementById("loginError");
       if (val === ADMIN_PASSWORD) {
         isAdminLoggedIn = true;
         err.classList.add("hidden");
-        document.getElementById("adminPassInput").value = "";
         renderAdminList();
         showView("viewAdminPanel");
       } else {
@@ -298,36 +167,14 @@
       }
     }
 
-    function logoutAdmin() {
-      isAdminLoggedIn = false;
-      showView("viewHome");
-    }
-
-    function showPaymentMsg(text, ok) {
-      const box = document.getElementById("paymentMsg");
-      box.textContent = text;
-      box.className = ok
-        ? "rounded-xl p-3 text-xs font-medium bg-green-50 border border-green-300 text-green-800"
-        : "rounded-xl p-3 text-xs font-medium bg-red-50 border border-red-300 text-red-800";
-      box.classList.remove("hidden");
-    }
+    function logoutAdmin() { isAdminLoggedIn = false; showView("viewHome"); }
 
     document.getElementById("paymentForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const file = document.getElementById("payArchivo").files[0];
       if (!file) return;
-      if (file.size > MAX_FILE_BYTES) {
-        showPaymentMsg("El archivo supera los 2 MB. Elegí una foto o PDF más liviano.", false);
-        return;
-      }
-
       const reader = new FileReader();
       reader.onload = function(evt) {
-        const dataUrl = evt.target.result;
-        if (!isSafeDataUrl(dataUrl)) {
-          showPaymentMsg("Formato no permitido. Subí solo imagen o PDF.", false);
-          return;
-        }
         const list = getPayments();
         list.unshift({
           id: Date.now(),
@@ -339,102 +186,42 @@
           monto: Number(document.getElementById("payMonto").value),
           telefono: document.getElementById("payTelefono").value.trim(),
           archivoNombre: file.name,
-          archivoData: dataUrl,
+          archivoData: evt.target.result,
           estado: "Pendiente"
         });
-        try {
-          savePayments(list);
-          e.target.reset();
-          showPaymentMsg("Comprobante guardado en esta demo local. Queda pendiente de revisión.", true);
-        } catch {
-          showPaymentMsg("Se llenó el almacenamiento local del navegador. Borrá pruebas desde Admin.", false);
-        }
+        savePayments(list);
+        e.target.reset();
+        const ok = document.getElementById("paymentSuccess");
+        ok.classList.remove("hidden");
+        setTimeout(() => ok.classList.add("hidden"), 5000);
       };
       reader.readAsDataURL(file);
     });
 
     function updateStatus(id, nuevoEstado) {
-      if (!isAdminLoggedIn) return;
-      const list = getPayments().map(item =>
-        item.id === id ? { ...item, estado: nuevoEstado } : item
-      );
-      savePayments(list);
-      renderAdminList();
-    }
-
-    function deletePayment(id) {
-      if (!isAdminLoggedIn) return;
-      const list = getPayments().filter(item => item.id !== id);
+      const list = getPayments().map(item => item.id === id ? { ...item, estado: nuevoEstado } : item);
       savePayments(list);
       renderAdminList();
     }
 
     function renderAdminList() {
       const list = getPayments();
-      const filter = document.getElementById("adminFilter").value;
-
-      const pendientes = list.filter(i => i.estado === "Pendiente").length;
-      const aprobados = list.filter(i => i.estado === "Aprobado");
-      const total = aprobados.reduce((acc, i) => acc + (Number(i.monto) || 0), 0);
-
-      document.getElementById("statPendientes").textContent = pendientes;
-      document.getElementById("statAprobados").textContent = aprobados.length;
-      document.getElementById("statTotal").textContent = "$" + total.toLocaleString("es-AR");
-
       const container = document.getElementById("adminList");
-      const filtered = filter === "Todos" ? list : list.filter(i => i.estado === filter);
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="text-center text-xs text-slate-400 py-8 bg-slate-50 rounded-xl border border-dashed border-slate-300">No hay comprobantes en esta categoría.</div>`;
+      if (!list.length) {
+        container.innerHTML = '<div class="text-center text-xs text-slate-400 py-8 bg-slate-50 rounded-xl border border-dashed border-slate-300">No hay comprobantes.</div>';
         return;
       }
-
-      container.innerHTML = filtered.map(item => {
-        const badgeColor =
-          item.estado === "Aprobado" ? "bg-green-100 text-green-800" :
-          item.estado === "Rechazado" ? "bg-red-100 text-red-800" :
-          "bg-amber-100 text-amber-800";
-
-        const safeUrl = isSafeDataUrl(item.archivoData) ? item.archivoData : "";
-        const isImg = safeUrl.startsWith("data:image/");
-        const previewHtml = isImg
-          ? `<img src="${safeUrl}" alt="Comprobante de ${escapeText(item.alumno)}" class="w-full h-36 object-contain bg-slate-100 rounded-lg border border-slate-200" />`
-          : (safeUrl
-              ? `<a href="${safeUrl}" download="${escapeText(item.archivoNombre || "comprobante.pdf")}" class="block text-center text-[#0b3b6e] font-bold underline py-2 bg-slate-50 rounded-lg">Descargar PDF: ${escapeText(item.archivoNombre)}</a>`
-              : `<div class="text-slate-400 italic">Archivo no disponible</div>`);
-
-        return `
-          <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm space-y-2 text-xs">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="font-extrabold text-[#0b3b6e] text-sm">${escapeText(item.alumno)}</div>
-                <div class="text-slate-500">${escapeText(item.escuela)} • ${escapeText(item.modalidad)}</div>
-              </div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeColor}">${escapeText(item.estado)}</span>
-            </div>
-
-            <div class="flex items-center justify-between text-slate-700 bg-slate-50 rounded-lg px-2.5 py-1.5">
-              <span><strong>${escapeText(item.cuota)}</strong> (${escapeText(item.fecha)})</span>
-              <span class="font-extrabold text-[#0b3b6e]">$${Number(item.monto || 0).toLocaleString("es-AR")}</span>
-            </div>
-
-            <div class="text-[11px] text-slate-500">Tel: ${escapeText(item.telefono)}</div>
-            ${previewHtml}
-
-            <div class="grid grid-cols-3 gap-1.5 pt-1">
-              <button type="button" onclick="updateStatus(${Number(item.id)}, 'Aprobado')" class="bg-green-600 hover:bg-green-700 text-white font-bold py-1.5 rounded-lg">
-                Aprobar
-              </button>
-              <button type="button" onclick="updateStatus(${Number(item.id)}, 'Rechazado')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold py-1.5 rounded-lg">
-                Rechazar
-              </button>
-              <button type="button" onclick="deletePayment(${Number(item.id)})" class="bg-red-100 hover:bg-red-200 text-red-700 font-bold py-1.5 rounded-lg">
-                Borrar
-              </button>
-            </div>
+      container.innerHTML = list.map(item => `
+        <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm space-y-2 text-xs">
+          <div class="font-extrabold text-[#0b3b6e] text-sm">${item.alumno}</div>
+          <div class="text-slate-500">${item.escuela} • ${item.modalidad} • ${item.cuota}</div>
+          <div class="font-bold text-slate-800">$${item.monto.toLocaleString("es-AR")} • ${item.estado}</div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button onclick="updateStatus(${item.id}, 'Aprobado')" class="bg-green-600 text-white font-bold py-1.5 rounded-lg">Aprobar</button>
+            <button onclick="updateStatus(${item.id}, 'Rechazado')" class="bg-red-100 text-red-700 font-bold py-1.5 rounded-lg">Rechazar</button>
           </div>
-        `;f
-      }).join("");
+        </div>
+      `).join("");
     }
   </script>
 </body>
